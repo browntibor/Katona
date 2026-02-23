@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanulói Adatok - JSON és Tiszta CSS</title>
+    <style>
+        /* Alapbeállítások */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #334155;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Fejléc */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: #1e293b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Rács elrendezés a technikai résznek */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #4f46e5;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        /* JSON Megjelenítő */
+        pre {
+            background-color: #1e293b;
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            height: 200px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .status-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            background-color: #eef2ff;
+            color: #4338ca;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Táblázat stílusok */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background-color: #4f46e5;
+            color: white;
+            padding: 20px;
+        }
+
+        .table-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            padding: 15px 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Jegyek kis dobozai */
+        .jegy-pill {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #4338ca;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-right: 4px;
+        }
+
+        /* Átlag színkódolás */
+        .atlag-jo {
+            color: #059669;
+            font-weight: bold;
+        }
+
+        .atlag-kozepes {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .email-link {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Tanulói Adatok Kezelése</h1>
+            <p>Objektum ➔ JSON ➔ Új Objektum folyamat bemutatása</p>
+        </header>
+
+        <div class="process-grid">
+            <div class="card">
+                <h2>1. JSON szöveg (Stringified)</h2>
+                <pre id="jsonOutput"></pre>
+            </div>
+            <div class="card">
+                <h2>2. Visszaalakított objektum</h2>
+                <p>Az adatok sikeresen visszaolvasva egy új változóba.</p>
+                <div class="status-box">✅ Adatok betöltve a memóriába</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2>3. Szépített HTML megjelenítés</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Név</th>
+                        <th>Életkor</th>
+                        <th>Email</th>
+                        <th>Jegyek</th>
+                        <th>Átlag</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Ide érkeznek az adatok JS-ből -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // 1. Eredeti JavaScript objektum
+        const eredetiTanulok = [
+            {
+                nev: "Kovács Adél",
+                eletkor: 17,
+                email: "adel.kovacs@iskola.hu",
+                jegyek: [5, 4, 5, 5, 3]
+            },
+            {
+                nev: "Nagy Barnabás",
+                eletkor: 18,
+                email: "barna.nagy@iskola.hu",
+                jegyek: [3, 2, 4, 3, 5]
+            },
+            {
+                nev: "Szabó Zsófia",
+                eletkor: 17,
+                email: "zsofi.szabo@iskola.hu",
+                jegyek: [5, 5, 5, 4, 5]
+            }
+        ];
+
+        // 2. Objektum ➔ JSON String
+        const jsonSzoveg = JSON.stringify(eredetiTanulok, null, 2);
+        document.getElementById('jsonOutput').textContent = jsonSzoveg;
+
+        // 3. JSON String ➔ Új Objektum
+        const feldolgozottTanulok = JSON.parse(jsonSzoveg);
+
+        // 4. HTML Táblázat feltöltése
+        const tableBody = document.getElementById('studentTableBody');
+
+        feldolgozottTanulok.forEach(tanulo => {
+            // Átlag számítás
+            const osszeg = tanulo.jegyek.reduce((a, b) => a + b, 0);
+            const atlag = (osszeg / tanulo.jegyek.length).toFixed(2);
+            
+            const sor = document.createElement('tr');
+            
+            // Jegyek formázása kis dobozokba
+            const jegyekHtml = tanulo.jegyek
+                .map(j => `<span class="jegy-pill">${j}</span>`)
+                .join("");
+
+            sor.innerHTML = `
+                <td style="font-weight: 600;">${tanulo.nev}</td>
+                <td>${tanulo.eletkor} év</td>
+                <td><a href="mailto:${tanulo.email}" class="email-link">${tanulo.email}</a></td>
+                <td>${jegyekHtml}</td>
+                <td class="${atlag >= 4 ? 'atlag-jo' : 'atlag-kozepes'}">${atlag}</td>
+            `;
+            
+            tableBody.appendChild(sor);
+        });
+    </script>
+</body>
+</html>
