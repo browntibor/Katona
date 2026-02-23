@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><p>Remek! Íme a 14 JavaScript metódushoz és függvényhez tartozó gyakorlati feladatok megoldásai, a kóddal és a konzol kimenettel együtt.</p>
+<hr>
+<h2 id="javascript-beépített-függvények-és-metódusok-megoldások">JavaScript Beépített Függvények és Metódusok: Megoldások</h2>
+<h3 id="filter-tömb-szűrése-adott-feltétel-alapján">1. <code>filter()</code>: Tömb szűrése adott feltétel alapján</h3>
+<p><strong>Feladat:</strong> Csak a pozitív számok.</p>
+<p>JavaScript</p>
+<pre><code>let szamok = [5, -2, 10, -8, 0, 1, -15];
+
+// A filter() metódus új tömböt ad vissza, ami csak azokat az elemeket tartalmazza,
+// amelyekre a callback függvény true-t ad vissza.
+let pozitivSzamok = szamok.filter(szam =&gt; szam &gt; 0);
+
+console.log(`Eredeti tömb: [${szamok.join(", ")}]`);
+console.log(`Pozitív számok: [${pozitivSzamok.join(", ")}]`);
+// Kimenet: Pozitív számok: [5, 10, 1]
+
+</code></pre>
+<hr>
+<h3 id="typeof-egy-változó-típusának-ellenőrzése">2. <code>typeof</code>: Egy változó típusának ellenőrzése</h3>
+<p><strong>Feladat:</strong> Típus-ellenőrző függvény.</p>
+<p>JavaScript</p>
+<pre><code>function tipusEllenorzo(value) {
+    // typeof a típus nevét adja vissza stringként
+    if (typeof value === "string") {
+        console.log(`"${value}" - Szöveges adat érkezett.`);
+    } else if (typeof value === "number") {
+        console.log(`${value} - Numerikus adat érkezett.`);
+    } else {
+        console.log(`Ismeretlen típus: ${typeof value}`);
+    }
+}
+
+tipusEllenorzo("Programozás");
+tipusEllenorzo(1234);
+tipusEllenorzo(true);
+/* Kimenet:
+"Programozás" - Szöveges adat érkezett.
+1234 - Numerikus adat érkezett.
+Ismeretlen típus: boolean
+*/
+
+</code></pre>
+<hr>
+<h3 id="join-tömb-elemeinek-összefűzése-egy-stringgé">3. <code>join()</code>: Tömb elemeinek összefűzése egy stringgé</h3>
+<p><strong>Feladat:</strong> Fordított mondat.</p>
+<p>JavaScript</p>
+<pre><code>let szavak = ["Ez", "egy", "teszt", "mondat"];
+
+// 1. Tömb megfordítása
+szavak.reverse(); // A tömb most: ["mondat", "teszt", "egy", "Ez"]
+
+// 2. Elemek összefűzése " " (szóköz) elválasztóval
+let fordítottMondat = szavak.join(" ");
+
+console.log(`A fordított mondat: "${fordítottMondat}"`);
+// Kimenet: A fordított mondat: "mondat teszt egy Ez"
+
+</code></pre>
+<hr>
+<h3 id="array.isarray-ellenőrzi-hogy-egy-változó-tömb-e">4. <code>Array.isArray()</code>: Ellenőrzi, hogy egy változó tömb-e</h3>
+<p><strong>Feladat:</strong> Lista érvényesítése.</p>
+<p>JavaScript</p>
+<pre><code>let termekek = ["alma", "tej", "tojás"];
+let termekString = "sajt";
+let uresObjektum = {};
+
+function isLista(valtozo, nev) {
+    // Array.isArray() true-t ad, ha a változó tömb.
+    let eredmeny = Array.isArray(valtozo);
+    console.log(`A(z) '${nev}' változó tömb? Eredmény: ${eredmeny}`);
+}
+
+isLista(termekek, "termekek");
+isLista(termekString, "termekString");
+isLista(uresObjektum, "uresObjektum");
+/*
+Kimenet:
+A(z) 'termekek' változó tömb? Eredmény: true
+A(z) 'termekString' változó tömb? Eredmény: false
+A(z) 'uresObjektum' változó tömb? Eredmény: false
+*/
+
+</code></pre>
+<hr>
+<h3 id="every-ellenőrzi-hogy-minden-elem-megfelel-e-egy-feltételnek">5. <code>every()</code>: Ellenőrzi, hogy minden elem megfelel-e egy feltételnek</h3>
+<p><strong>Feladat:</strong> Vizsgaeredmények.</p>
+<p>JavaScript</p>
+<pre><code>let pontszamok = [45, 52, 40, 61, 38];
+const sikeresPontszam = 40;
+
+// every() akkor ad vissza true-t, ha a callback minden elemen true.
+let mindenkiAtment = pontszamok.every(pont =&gt; pont &gt;= sikeresPontszam);
+
+console.log(`Pontszámok: [${pontszamok.join(", ")}]`);
+console.log(`A sikeres vizsgához legalább ${sikeresPontszam} pont kell.`);
+console.log(`Mindenki átment: ${mindenkiAtment}`);
+// Kimenet: Mindenki átment: false (a 38 pont miatt)
+
+</code></pre>
+<hr>
+<h3 id="map-egy-tömb-minden-elemére-alkalmaz-egy-műveletet">6. <code>map()</code>: Egy tömb minden elemére alkalmaz egy műveletet</h3>
+<p><strong>Feladat:</strong> Átváltás euróra.</p>
+<p>JavaScript</p>
+<pre><code>let arok = [1000, 5500, 1200, 8000];
+const arfolyam = 400; // Ft/Euró
+
+// map() minden elemet átalakít a callback függvény eredményével.
+let arokEuroban = arok.map(ar =&gt; ar / arfolyam);
+
+console.log(`Árak Forintban: [${arok.join(", ")}]`);
+console.log(`Árak Euróban: [${arokEuroban.join(", ")}]`);
+// Kimenet: Árak Euróban: [2.5, 13.75, 3, 20]
+
+</code></pre>
+<hr>
+<h3 id="math.pow-szám-hatványozása">7. <code>Math.pow()</code>: Szám hatványozása</h3>
+<p><strong>Feladat:</strong> Kocka térfogat.</p>
+<p>JavaScript</p>
+<pre><code>let kockaOldal = 3;
+
+// Math.pow(alap, kitevő)
+let terfogat = Math.pow(kockaOldal, 3);
+
+console.log(`A kocka oldalhossza: ${kockaOldal}`);
+console.log(`A kocka térfogata (${kockaOldal}^3): ${terfogat}`);
+// Kimenet: A kocka térfogata (3^3): 27
+
+</code></pre>
+<hr>
+<h3 id="math.random-véletlenszám-generálása">8. <code>Math.random()</code>: Véletlenszám generálása</h3>
+<p><strong>Feladat:</strong> Hatoldalú dobókocka.</p>
+<p>JavaScript</p>
+<pre><code>// Math.random() egy 0 (inkluzív) és 1 (exkluzív) közötti számot ad.
+// Ahhoz, hogy 1 és 6 közötti egész számot kapjunk:
+// 1. Math.random() * 6 -&gt; 0.000... - 5.999...
+// 2. Math.floor(...) -&gt; 0, 1, 2, 3, 4, 5
+// 3. + 1 -&gt; 1, 2, 3, 4, 5, 6
+let dobasEredmenye = Math.floor(Math.random() * 6) + 1;
+
+console.log(`A dobás eredménye (1 és 6 között): ${dobasEredmenye}`);
+// Kimenet: A dobás eredménye (1 és 6 között): 4 (például)
+
+</code></pre>
+<hr>
+<h3 id="math.floor-szám-lefelé-kerekítése">9. <code>Math.floor()</code>: Szám lefelé kerekítése</h3>
+<p><strong>Feladat:</strong> Decimális eltávolítása.</p>
+<p>JavaScript</p>
+<pre><code>let piErtek = 3.14159;
+
+// Lefelé kerekítés (a legközelebbi kisebb egészre)
+let floorErtek = Math.floor(piErtek);
+
+// Felfelé kerekítés (a legközelebbi nagyobb egészre)
+let ceilErtek = Math.ceil(piErtek);
+
+console.log(`Eredeti érték: ${piErtek}`);
+console.log(`Math.floor() (lefelé kerekítés): ${floorErtek}`); // Kimenet: 3
+console.log(`Math.ceil() (felfelé kerekítés): ${ceilErtek}`);   // Kimenet: 4
+
+</code></pre>
+<hr>
+<h3 id="new-set-egyedi-elemeket-tartalmazó-halmaz-létrehozása">10. <code>new Set()</code>: Egyedi elemeket tartalmazó halmaz létrehozása</h3>
+<p><strong>Feladat:</strong> Duplikációk eltávolítása.</p>
+<p>JavaScript</p>
+<pre><code>let szinek = ["piros", "kék", "piros", "zöld", "kék", "sárga"];
+
+// A Set konstruktor eltávolítja az ismétlődő elemeket
+let egyediSzinek = new Set(szinek);
+
+console.log(`Eredeti tömb: [${szinek.join(", ")}]`);
+console.log("Set halmaz (csak egyedi elemek):", egyediSzinek);
+// Kimenet: Set halmaz (csak egyedi elemek): Set(4) { 'piros', 'kék', 'zöld', 'sárga' }
+
+</code></pre>
+<hr>
+<h3 id="size-a-set-halmaz-méretének-lekérdezése">11. <code>size</code>: A Set halmaz méretének lekérdezése</h3>
+<p><strong>Feladat:</strong> Egyedi elemek száma.</p>
+<p>JavaScript</p>
+<pre><code>let ismetlodoAdatok = ["A", "B", "B", "C", "A", "D"];
+let egyediHalmaz = new Set(ismetlodoAdatok);
+
+// A .size tulajdonság adja vissza a Set elemeinek számát
+let egyediDarabszam = egyediHalmaz.size;
+
+console.log(`Eredeti elemek száma: ${ismetlodoAdatok.length}`); // 6
+console.log(`Egyedi elemek száma (.size): ${egyediDarabszam}`); // 4
+
+</code></pre>
+<hr>
+<h3 id="add-új-elem-hozzáadása-egy-set-halmazhoz-➕">12. <code>add()</code>: Új elem hozzáadása egy Set halmazhoz ➕</h3>
+<p><strong>Feladat:</strong> Új elem hozzáadása.</p>
+<p>JavaScript</p>
+<pre><code>let gyumolcsSet = new Set(["Alma", "Banán"]);
+
+console.log("Kezdeti Set:", gyumolcsSet);
+
+// Hozzáadás, ami még nem szerepel
+gyumolcsSet.add("Körte"); 
+console.log("Körte hozzáadva:", gyumolcsSet);
+
+// Hozzáadás, ami már szerepel – figyelmen kívül hagyja
+gyumolcsSet.add("Alma"); 
+console.log("Alma hozzáadva ismét (nincs változás):", gyumolcsSet);
+/*
+Kimenet:
+Kezdeti Set: Set(2) { 'Alma', 'Banán' }
+Körte hozzáadva: Set(3) { 'Alma', 'Banán', 'Körte' }
+Alma hozzáadva ismét (nincs változás): Set(3) { 'Alma', 'Banán', 'Körte' }
+*/
+
+</code></pre>
+<hr>
+<h3 id="sortab--a-b-számok-növekvő-sorrendbe-rendezése">13. <code>sort((a,b) =&gt; a-b)</code>: Számok növekvő sorrendbe rendezése</h3>
+<p><strong>Feladat:</strong> Hőmérsékletek rendezése.</p>
+<p>JavaScript</p>
+<pre><code>let homeroFokok = [12, -3, 25, 1, 8, 25];
+
+// Az összehasonlító függvény (a-b) biztosítja a növekvő numerikus rendezést
+homeroFokok.sort((a, b) =&gt; a - b);
+
+console.log(`Rendezett hőmérsékletek (növekvő): [${homeroFokok.join(", ")}]`);
+// Kimenet: Rendezett hőmérsékletek (növekvő): [-3, 1, 8, 12, 25, 25]
+
+</code></pre>
+<hr>
+<h3 id="set-set-halmaz-átalakítása-tömbbé">14. <code>[...set]</code>: Set halmaz átalakítása tömbbé</h3>
+<p><strong>Feladat:</strong> Visszaalakítás feldolgozásra.</p>
+<p>JavaScript</p>
+<pre><code>let egyediHalmaz = new Set([10, 20, 30, 30, 40]);
+
+// A spread operátor (...) széthúzza a Set elemeit egy új tömbbe
+let eredmenyTomb = [...egyediHalmaz];
+
+console.log("Eredeti Set:", egyediHalmaz);
+console.log(`Átalakított tömb: [${eredmenyTomb.join(", ")}]`);
+console.log(`A típus: ${typeof eredmenyTomb} és Array.isArray: ${Array.isArray(eredmenyTomb)}`);
+// Kimenet: Átalakított tömb: [10, 20, 30, 40]
+
+</code></pre>
+</div>
+</body>
+
+</html>

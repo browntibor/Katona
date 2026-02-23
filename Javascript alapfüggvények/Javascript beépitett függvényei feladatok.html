@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><hr>
+<h2 id="javascript-beépített-függvények-és-metódusok-gyakorlati-feladatok">JavaScript Beépített Függvények és Metódusok: Gyakorlati Feladatok</h2>
+<ol>
+<li></li>
+</ol>
+<p><code>filter()</code>: Tömb szűrése adott feltétel alapján 1</p>
+<p>Feladat: Csak a pozitív számok.</p>
+<p>Készíts egy szamok nevű tömböt, amely pozitív és negatív egész számokat is tartalmaz (pl. [5, -2, 10, -8, 0, 1]). Használd a filter() metódust, hogy csak a szigorúan pozitív számokat (a 0-t kizárva) tartalmazó új tömböt kapj eredményül. Írd ki az eredményt a konzolra.</p>
+<hr>
+<ol start="2">
+<li></li>
+</ol>
+<p><code>typeof</code>: Egy változó típusának ellenőrzése 2</p>
+<p>Feladat: Típus-ellenőrző függvény.</p>
+<p>Hozd létre a tipusEllenorzo függvényt, amely egyetlen paramétert fogad. Használd a typeof operátort a paraméter típusának lekérdezésére. Ha a típus “string”, írja ki a konzolra, hogy “Szöveges adat érkezett.”. Ha a típus “number”, írja ki, hogy “Numerikus adat érkezett.”. Teszteld a függvényt egy stringgel és egy számmal is.</p>
+<hr>
+<ol start="3">
+<li></li>
+</ol>
+<p><code>join()</code>: Tömb elemeinek összefűzése egy stringgé 3</p>
+<p>Feladat: Fordított mondat.</p>
+<p>Hozd létre a szavak tömböt a [“Ez”, “egy”, “teszt”, “mondat”] elemekkel. Fordítsd meg a tömb elemeinek sorrendjét (pl. a reverse() metódussal), majd használd a join() metódust, hogy az elemekből egyetlen stringet hozz létre, ahol a szavak között egy szóköz van. Írd ki a fordított mondatot a konzolra.</p>
+<hr>
+<ol start="4">
+<li></li>
+</ol>
+<p><code>Array.isArray()</code>: Ellenőrzi, hogy egy változó tömb-e 4</p>
+<p>Feladat: Lista érvényesítése.</p>
+<p>Készíts két változót:</p>
+<ol>
+<li>
+<p>termekek: egy tömb termékek neveivel.</p>
+</li>
+<li>
+<p>termekString: egy string érték.</p>
+<p>Hozd létre az isLista függvényt, amely mindkét változót megkapja, és mindkettőre lefuttatja az Array.isArray() ellenőrzést, kiírva a konzolra az eredményt (true vagy false) egy magyarázó szöveggel.</p>
+</li>
+</ol>
+<hr>
+<ol start="5">
+<li></li>
+</ol>
+<p><code>every()</code>: Ellenőrzi, hogy minden elem megfelel-e egy feltételnek 5</p>
+<p>Feladat: Vizsgaeredmények.</p>
+<p>Készíts egy pontszamok nevű tömböt, amely vizsgaeredményeket tartalmaz (számokat). Használd az every() metódust annak ellenőrzésére, hogy minden diák elérte-e a 40 pontot a sikeres vizsgához. Az eredményt (egy boolean értéket) tárold egy sikeresVizsga nevű változóban, és írd ki a konzolra, hogy “Mindenki átment: [eredmény]”.</p>
+<hr>
+<ol start="6">
+<li></li>
+</ol>
+<p><code>map()</code>: Egy tömb minden elemére alkalmaz egy műveletet 6</p>
+<p>Feladat: Átváltás euróra.</p>
+<p>Készíts egy arok nevű tömböt termékek áraival Forintban (pl. [1000, 5500, 1200]). Használd a map() metódust, hogy minden árat átválts Euróra (számolj 400 Ft/Euró árfolyammal). Az eredményt tárold az arokEuroban nevű új tömbben, és írd ki a konzolra.</p>
+<hr>
+<ol start="7">
+<li></li>
+</ol>
+<p><code>Math.pow()</code>: Szám hatványozása 7</p>
+<p>Feladat: Kocka térfogat.</p>
+<p>Hozd létre a kockaOldal nevű változót 3 értékkel. Számold ki a kocka térfogatát a Math.pow() függvénnyel (T=oldal3), majd írd ki a térfogatot a konzolra.</p>
+<hr>
+<ol start="8">
+<li></li>
+</ol>
+<p><code>Math.random()</code>: Véletlenszám generálása 8</p>
+<p>Feladat: Hatoldalú dobókocka.</p>
+<p>Generálj egy véletlen egész számot 1 és 6 között (mindkét határral együtt), ami egy dobókocka eredményét szimulálja. Ehhez használd a Math.random() függvényt, majd a Math.floor() függvényt. Írd ki a konzolra, hogy “A dobás eredménye: [szám]”.</p>
+<hr>
+<ol start="9">
+<li></li>
+</ol>
+<p><code>Math.floor()</code>: Szám lefelé kerekítése 9</p>
+<p>Feladat: Decimális eltávolítása.</p>
+<p>Hozd létre a piErtek nevű változót a 3.14159 értékkel. Használd a Math.floor() függvényt, hogy lefelé kerekítsd ezt az értéket. Hasonlítsd össze az eredményt a Math.ceil() függvénnyel történő kerekítéssel (ami felfelé kerekít), és írd ki mindkét eredményt.</p>
+<hr>
+<ol start="10">
+<li></li>
+</ol>
+<p><code>new Set()</code>: Egyedi elemeket tartalmazó halmaz létrehozása 10</p>
+<p>Feladat: Duplikációk eltávolítása.</p>
+<p>Készíts egy szinek nevű tömböt, ami tartalmaz ismétlődő színeket (pl. [“piros”, “kék”, “piros”, “zöld”, “kék”]). Hozz létre egy új Set halmazt a szinek tömbből a new Set() konstruktorral, hogy automatikusan eltávolítsd a duplikátumokat. Írd ki a Set halmazt a konzolra.</p>
+<hr>
+<ol start="11">
+<li></li>
+</ol>
+<p><code>size</code>: A Set halmaz méretének lekérdezése 11</p>
+<p>Feladat: Egyedi elemek száma.</p>
+<p>Hozd létre a Set halmazt az előző feladatból (a duplikációk nélkül). Használd a .size tulajdonságot annak kiírására, hogy hány egyedi szín szerepel a halmazban.</p>
+<hr>
+<ol start="12">
+<li></li>
+</ol>
+<p><code>add()</code>: Új elem hozzáadása egy Set halmazhoz 12</p>
+<p>Feladat: Új elem hozzáadása.</p>
+<p>Készíts egy Set halmazt néhány gyümölcs nevével (pl. “Alma”, “Banán”). Használd az .add() metódust egy új gyümölcs (“Körte”) hozzáadására. Próbáld meg újra hozzáadni az “Alma” szót, majd írd ki a Set halmazt a konzolra, hogy lásd, mi történik az ismétléssel.</p>
+<hr>
+<ol start="13">
+<li></li>
+</ol>
+<p><code>sort((a,b) =&gt; a-b)</code>: Számok növekvő sorrendbe rendezése 13</p>
+<p>Feladat: Hőmérsékletek rendezése.</p>
+<p>Hozd létre a homeroFokok nevű tömböt néhány hőmérséklet értékkel (pl. [12, -3, 25, 1, 8]). Használd a sort((a, b) =&gt; a - b) kifejezést a tömb elemeinek növekvő sorrendbe rendezésére. Írd ki a rendezett tömböt a konzolra.</p>
+<hr>
+<ol start="14">
+<li></li>
+</ol>
+<p><code>[...set]</code>: Set halmaz átalakítása tömbbé 14</p>
+<p>Feladat: Visszaalakítás feldolgozásra.</p>
+<p>Hozd létre a Set halmazt a new Set([1, 2, 3]) értékkel. Használd a spread operátort (…) a Set halmaz átalakítására egy hagyományos JavaScript tömbbé. Tárold az eredményt egy eredmenyTomb nevű változóban, és írd ki a tömböt a konzolra.</p>
+</div>
+</body>
+
+</html>

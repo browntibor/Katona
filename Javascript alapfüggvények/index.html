@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>JavaScript Gyakorló Feladatok (Hibakezeléssel)</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                background-color: #f4f4f9;
+                padding: 20px;
+            }
+            .task-container {
+                width: 80%;
+                max-width: 600px;
+                margin: 15px 0;
+                padding: 20px;
+                border: 2px solid #333;
+                border-radius: 8px;
+                background-color: #fff;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                text-align: center;
+            }
+            .task-container h3 {
+                color: #007bff;
+                border-bottom: 1px solid #ccc;
+                padding-bottom: 10px;
+                margin-top: 0;
+            }
+            input[type="text"] {
+                padding: 8px;
+                margin: 5px;
+                width: calc(100% - 10px);
+                box-sizing: border-box;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+            button {
+                padding: 10px 15px;
+                background-color: #28a745;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+            button:hover {
+                background-color: #1e7e34;
+            }
+            .result {
+                margin-top: 15px;
+                padding: 10px;
+                border: 1px solid #ffc107;
+                background-color: #fff3cd;
+                color: #856404;
+                border-radius: 4px;
+                font-weight: bold;
+                text-align: left;
+            }
+            .error {
+                border: 1px solid #dc3545;
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>JavaScript Gyakorló Feladatok (Beviteli Adatkezeléssel)</h1>
+
+        <div class="task-container">
+            <h3>1. `filter()`: Csak a pozitív számok </h3>
+            <p>Szűrje ki a szigorúan pozitív számokat a listából.</p>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="input1"
+                    placeholder="Formátum: 5,-2,10,-8,0,1,-15 (számok vesszővel elválasztva)" />
+                <button onclick="task1_filter()">Számok Szűrése</button>
+            </div>
+            <div id="result1" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>2. `typeof`: Típus-ellenőrző függvény </h3>
+            <p>Ellenőrizze a beírt érték típusát.</p>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="input2"
+                    placeholder="Formátum: Hello (string) vagy 123 (szám) vagy true (boolean)" />
+                <button onclick="task2_typeof()">Típus Ellenőrzése</button>
+            </div>
+            <div id="result2" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>3. `join()`: Fordított mondat </h3>
+            <p>Fordítsa meg a szavak sorrendjét, majd fűzze össze szóközzel.</p>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="input3"
+                    placeholder="Formátum: Ez,egy,teszt,mondat (szavak vesszővel elválasztva)" />
+                <button onclick="task3_join()">Fordítás és Összefűzés</button>
+            </div>
+            <div id="result3" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>4. `Array.isArray()`: Lista érvényesítése </h3>
+            <p>Vizsgálja meg a beírt adatot. (Tesztelhető: string, szám, vesszővel elválasztott lista, JSON-tömb)</p>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="input4"
+                    placeholder="Formátum: 'alma' (string) VAGY 123 (szám) VAGY alma,tej (lista) VAGY [1,2,3] (JSON-tömb)" />
+                <button onclick="task4_isArray()">Típus Ellenőrzése</button>
+            </div>
+            <div id="result4" class="result">Eredmény:</div>
+        </div>
+        
+        <div class="task-container">
+            <h3>5. `every()`: Vizsgaeredmények </h3>
+            <p>Ellenőrizze, hogy minden pontszám eléri-e a 40 pontot.</p>
+            <div class="input-group">
+                <input type="text" id="input5" placeholder="Formátum: 45,52,40,61,38 (pontszámok vesszővel elválasztva)">
+                <button onclick="task5_every()">Ellenőrzés (Kell: 40 pont)</button>
+            </div>
+            <div id="result5" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>6. `map()`: Átváltás euróra </h3>
+            <p>Váltson át minden árat Euróra (400 Ft/€).</p>
+            <div class="input-group">
+                <input type="text" id="input6" placeholder="Formátum: 1000,5500,1200,8000 (árak Ft-ban, vesszővel elválasztva)">
+                <button onclick="task6_map()">Átváltás (€)</button>
+            </div>
+            <div id="result6" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>7. `Math.pow()`: Kocka térfogat </h3>
+            <p>Számolja ki a kocka térfogatát ($\text{oldal}^3$).</p>
+            <div class="input-group">
+                <input type="text" id="input7" placeholder="Formátum: 3 (oldalhossz, pozitív szám)">
+                <button onclick="task7_pow()">Térfogat Számítása</button>
+            </div>
+            <div id="result7" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>8. `Math.random()`: Hatoldalú dobókocka </h3>
+            <p>A bemeneti adatot figyelmen kívül hagyja. Kattints a dobáshoz.</p>
+            <div class="input-group">
+                <input type="text" id="input8" placeholder="Formátum: Bármilyen szöveg (a gomb a lényeg)">
+                <button onclick="task8_random()">Dobás (1-6)</button>
+            </div>
+            <div id="result8" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>9. `Math.floor()`: Szám lefelé kerekítése </h3>
+            <p>Kerekítse a beírt decimális számot lefelé.</p>
+            <div class="input-group">
+                <input type="text" id="input9" placeholder="Formátum: 3.14159 (decimális szám)">
+                <button onclick="task9_floor()">Kerekítés</button>
+            </div>
+            <div id="result9" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>10. `new Set()`: Duplikációk eltávolítása </h3>
+            <p>Távolítsa el az ismétlődő elemeket.</p>
+            <div class="input-group">
+                <input type="text" id="input10" placeholder="Formátum: piros,kék,piros,zöld,kék (szavak vesszővel elválasztva)">
+                <button onclick="task10_newSet()">Eltávolítás</button>
+            </div>
+            <div id="result10" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>11. `size`: Egyedi elemek száma </h3>
+            <p>Számolja meg az egyedi elemek darabszámát.</p>
+            <div class="input-group">
+                <input type="text" id="input11" placeholder="Formátum: A,B,B,C,A,D (elemek vesszővel elválasztva)">
+                <button onclick="task11_size()">Darabszám</button>
+            </div>
+            <div id="result11" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>12. `add()`: Új elem hozzáadása Set-hez </h3>
+            <p>Add hozzá az új elemet a "Set" halmazhoz. (Kezdeti elemek: Alma, Banán)</p>
+            <div class="input-group">
+                <input type="text" id="input12" placeholder="Formátum: Körte (egyetlen szó)">
+                <button onclick="task12_add()">Hozzáadás</button>
+            </div>
+            <div id="result12" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>13. `sort()`: Hőmérsékletek rendezése </h3>
+            <p>Rendezze a hőmérsékleteket növekvő sorrendbe.</p>
+            <div class="input-group">
+                <input type="text" id="input13" placeholder="Formátum: 12,-3,25,1,8 (számok vesszővel elválasztva)">
+                <button onclick="task13_sort()">Rendezés</button>
+            </div>
+            <div id="result13" class="result">Eredmény:</div>
+        </div>
+
+        <div class="task-container">
+            <h3>14. `[...set]`: Set átalakítása tömbbé </h3>
+            <p>Alakítsa át a beírt elemekből képzett Set-et tömbbé.</p>
+            <div class="input-group">
+                <input type="text" id="input14" placeholder="Formátum: 10,20,30,30,40 (elemek vesszővel elválasztva)">
+                <button onclick="task14_spread()">Átalakítás Tömbbé</button>
+            </div>
+            <div id="result14" class="result">Eredmény:</div>
+        </div>
+        
+        <script>
+            // Segédfüggvény az eredmény és hiba kiírásához
+            function kiir(elementId, uzenet, isError = false) {
+                const resultElement = document.getElementById(elementId);
+                resultElement.innerHTML = "<strong>Eredmény:</strong> " + uzenet;
+                resultElement.classList.toggle('error', isError);
+                resultElement.classList.toggle('result', !isError);
+            }
+
+            // Segédfüggvény a vesszővel elválasztott string tömbbé alakításához
+            function parseInput(inputString, isNumber = false) {
+                const trimmed = inputString.trim();
+                if (trimmed === "") return [];
+
+                const parts = trimmed.split(',').map(part => part.trim());
+
+                if (isNumber) {
+                    // Próbáljuk számmá alakítani. Ha bármelyik nem szám, hiba
+                    return parts.map(part => {
+                        const num = Number(part);
+                        if (isNaN(num)) throw new Error(`Érvénytelen numerikus adat: '${part}'`);
+                        return num;
+                    });
+                }
+                return parts;
+            }
+
+            // --- 1. filter() ---
+            function task1_filter() {
+                const input = document.getElementById('input1').value;
+                try {
+                    const szamok = parseInput(input, true);
+                    if (szamok.length === 0) throw new Error("Kérlek adj meg legalább egy számot.");
+
+                    // Szűrjük a szigorúan pozitív számokat
+                    const pozitivSzamok = szamok.filter(szam => szam > 0);
+
+                    kiir('result1', `Eredeti tömb: [${szamok.join(", ")}]<br>Pozitív számok: **[${pozitivSzamok.join(", ")}]**`);
+                } catch (e) {
+                    kiir('result1', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 2. typeof ---
+            function task2_typeof() {
+                const input = document.getElementById('input2').value.trim();
+                let finalValue;
+
+                if (input === 'true' || input === 'false') {
+                    finalValue = input === 'true'; // boolean
+                } else if (!isNaN(Number(input)) && input !== "") {
+                    finalValue = Number(input); // number
+                } else {
+                    finalValue = input; // string
+                }
+
+                const tipus = typeof finalValue;
+                let uzenet;
+
+                if (tipus === "string" && finalValue !== "") {
+                    uzenet = `A bevitel típusa: ${tipus}. **Szöveges adat** érkezett.`;
+                } else if (tipus === "number") {
+                    uzenet = `A bevitel típusa: ${tipus}. **Numerikus adat** érkezett.`;
+                } else if (tipus === "boolean") {
+                    uzenet = `A bevitel típusa: ${tipus}. **Logikai adat** érkezett.`;
+                } else {
+                    uzenet = "Kérlek adj meg valamilyen adatot.";
+                    kiir('result2', uzenet, true);
+                    return;
+                }
+                kiir('result2', uzenet);
+            }
+
+            // --- 3. join() ---
+            function task3_join() {
+                const input = document.getElementById('input3').value;
+                try {
+                    const szavak = parseInput(input);
+                    if (szavak.length < 2) throw new Error("Kérlek adj meg legalább két szót vesszővel elválasztva.");
+
+                    // Megfordítás és összefűzés
+                    const eredetiSzavak = [...szavak]; // Mentjük az eredetit a kiíráshoz
+                    szavak.reverse();
+                    const fordítottMondat = szavak.join(" ");
+
+                    kiir('result3', `Eredeti szavak: [${eredetiSzavak.join(", ")}]<br>Fordított mondat: **"${fordítottMondat}"**`);
+                } catch (e) {
+                    kiir('result3', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 4. Array.isArray() (Javított, JSON kezeléssel) ---
+            function task4_isArray() {
+                const input = document.getElementById('input4').value.trim();
+                let valtozo;
+
+                // 1. Üres bevitel ellenőrzése
+                if (input === "") {
+                    kiir('result4', "Kérlek adj meg valamilyen tesztelendő értéket!", true);
+                    return;
+                }
+
+                // 2. JSON.parse() Próba: Ez elfogadja a [1, 2, 3] és az ["a", "b"] formátumot.
+                try {
+                    // Próbáljuk meg kiértékelni JSON-ként, hogy tömbbé vagy objektummá váljon.
+                    valtozo = JSON.parse(input);
+
+                } catch (e) {
+                    // Ha JSON.parse() hibát dob, akkor az string (vagy nem szabályos JSON).
+
+                    // 3. String/Lista Próba: Ha vesszővel elválasztott string (pl. alma,tej), alakítsuk tömbbé (ez a trükk a teszthez).
+                    if (input.includes(',')) {
+                        valtozo = input.split(',').map(item => item.trim());
+                    }
+                    // 4. Szám Próba: Ha számként értelmezhető
+                    else if (!isNaN(Number(input))) {
+                        valtozo = Number(input);
+                    }
+                    // 5. Minden más: marad string (pl. "alma", "true")
+                    else {
+                        valtozo = input;
+                    }
+                }
+
+                const isTomb = Array.isArray(valtozo);
+                const tipus = Array.isArray(valtozo) ? "array (tömb)" : typeof valtozo;
+
+                let uzenet;
+                if (isTomb) {
+                    uzenet = `A változó **tömb** (Array) típusú. <br>Tesztelt érték: [${valtozo.join(", ")}]`;
+                } else {
+                    uzenet = `A változó **nem tömb** (hanem ${tipus} típusú). <br>Tesztelt érték: **${String(valtozo)}**`;
+                }
+
+                kiir('result4', uzenet);
+            }
+            
+            // --- 5. every() ---
+            function task5_every() {
+                const input = document.getElementById('input5').value;
+                const sikeresPontszam = 40;
+                try {
+                    const pontszamok = parseInput(input, true);
+                    if (pontszamok.length === 0) throw new Error("Kérlek adj meg pontszámokat.");
+
+                    // every() ellenőrzés
+                    const mindenkiAtment = pontszamok.every(pont => pont >= sikeresPontszam);
+
+                    const uzenet = mindenkiAtment ?
+                        "**IGEN**, mindenki elérte a 40 pontot." :
+                        "**NEM**, van olyan eredmény, ami 40 pont alatt van.";
+
+                    kiir('result5', `Pontszámok: [${pontszamok.join(", ")}]<br>Eredmény: **${uzenet}**`);
+                } catch (e) {
+                    kiir('result5', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 6. map() ---
+            function task6_map() {
+                const input = document.getElementById('input6').value;
+                const arfolyam = 400;
+                try {
+                    const arok = parseInput(input, true);
+                    if (arok.length === 0) throw new Error("Kérlek adj meg árakat.");
+
+                    // Átváltás Euróra és formázás
+                    const arokEuroban = arok.map(ar => (ar / arfolyam).toFixed(2) + "€");
+
+                    kiir('result6', `Árak (Ft): [${arok.join(", ")}]<br>Árak Euróban: **[${arokEuroban.join(", ")}]**`);
+                } catch (e) {
+                    kiir('result6', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 7. Math.pow() ---
+            function task7_pow() {
+                const oldalStr = document.getElementById('input7').value;
+                const kockaOldal = parseFloat(oldalStr.trim());
+
+                if (isNaN(kockaOldal) || kockaOldal <= 0) {
+                    kiir('result7', "Hibás bevitel. Kérlek pozitív számot adj meg!", true);
+                    return;
+                }
+
+                const terfogat = Math.pow(kockaOldal, 3);
+                kiir('result7', `Oldalhossz: ${kockaOldal}<br>Térfogat (${kockaOldal}³) = **${terfogat}**`);
+            }
+
+            // --- 8. Math.random() ---
+            function task8_random() {
+                // A bemenetet figyelmen kívül hagyjuk
+                const dobasEredmenye = Math.floor(Math.random() * 6) + 1;
+                kiir('result8', `A dobás eredménye (1-6): **${dobasEredmenye}**`);
+            }
+
+            // --- 9. Math.floor() ---
+            function task9_floor() {
+                const input = document.getElementById('input9').value;
+                const szam = parseFloat(input.trim());
+
+                if (isNaN(szam) || input.trim() === "") {
+                    kiir('result9', "Hibás bevitel. Kérlek decimális számot adj meg!", true);
+                    return;
+                }
+
+                const floorErtek = Math.floor(szam);
+                const ceilErtek = Math.ceil(szam); // összehasonlításként
+
+                kiir('result9', `Eredeti érték: ${szam}<br>
+                    Math.floor() (lefelé): **${floorErtek}**<br>
+                    Math.ceil() (felfelé): ${ceilErtek}
+                `);
+            }
+
+            // --- 10. new Set() ---
+            function task10_newSet() {
+                const input = document.getElementById('input10').value;
+                try {
+                    const szinek = parseInput(input);
+                    if (szinek.length === 0) throw new Error("Kérlek adj meg legalább egy elemet.");
+
+                    // A Set eltávolítja az ismétlődő elemeket
+                    const egyediSzinek = new Set(szinek);
+                    const kiirandoSzinek = [...egyediSzinek].join(", ");
+
+                    kiir('result10', `Eredeti: [${szinek.join(", ")}]<br>Egyedi színek: **[${kiirandoSzinek}]**`);
+                } catch (e) {
+                    kiir('result10', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 11. size ---
+            function task11_size() {
+                const input = document.getElementById('input11').value;
+                try {
+                    const adatok = parseInput(input);
+                    if (adatok.length === 0) throw new Error("Kérlek adj meg legalább egy elemet.");
+
+                    const egyediHalmaz = new Set(adatok);
+                    const egyediDarabszam = egyediHalmaz.size;
+
+                    kiir('result11', `Eredeti elemek: [${adatok.join(", ")}]<br>
+                        Egyedi elemek darabszáma (.size): **${egyediDarabszam}**
+                    `);
+                } catch (e) {
+                    kiir('result11', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 12. add() ---
+            function task12_add() {
+                const input = document.getElementById('input12').value.trim();
+
+                if (input === "") {
+                    kiir('result12', "Kérlek adj meg egy új elemet!", true);
+                    return;
+                }
+
+                let gyumolcsSet = new Set(["Alma", "Banán"]);
+                let logs = [`Kezdeti Set: {${[...gyumolcsSet].join(", ")}}`];
+
+                // Hozzáadás
+                const elotteSize = gyumolcsSet.size;
+                gyumolcsSet.add(input);
+                const utanaSize = gyumolcsSet.size;
+
+                let uzenet = (elotteSize === utanaSize) ?
+                    `'${input}' már szerepelt, így a Set mérete nem változott.` :
+                    `'${input}' sikeresen hozzáadva.`;
+
+                logs.push(uzenet);
+                logs.push(`Aktuális Set: **{${[...gyumolcsSet].join(", ")}}**`);
+
+                kiir('result12', logs.join("<br>"));
+            }
+
+            // --- 13. sort((a,b) => a-b) ---
+            function task13_sort() {
+                const input = document.getElementById('input13').value;
+                try {
+                    const homeroFokok = parseInput(input, true);
+                    if (homeroFokok.length === 0) throw new Error("Kérlek adj meg számokat.");
+
+                    const eredeti = [...homeroFokok];
+
+                    // Numerikus rendezés
+                    homeroFokok.sort((a, b) => a - b);
+
+                    kiir('result13', `Eredeti: [${eredeti.join(", ")}]<br>
+                        Növekvő sorrend: **[${homeroFokok.join(", ")}]**
+                    `);
+                } catch (e) {
+                    kiir('result13', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+
+            // --- 14. [...set] ---
+            function task14_spread() {
+                const input = document.getElementById('input14').value;
+                   try {
+                    const adatok = parseInput(input);
+                    if (adatok.length === 0) throw new Error("Kérlek adj meg elemeket.");
+
+                    // Létrehozzuk a Set-et
+                    const egyediHalmaz = new Set(adatok);
+
+                    // Átalakítás tömbbé
+                    const eredmenyTomb = [...egyediHalmaz];
+
+                    kiir('result14', `
+                        Eredeti Set elemek: {${[...egyediHalmaz].join(", ")}}<br>
+                        Átalakított tömb: **[${eredmenyTomb.join(", ")}]**<br>
+                        Tömb típus ellenőrzés: ${Array.isArray(eredmenyTomb)}
+                    `);
+                } catch (e) {
+                    kiir('result14', `Beviteli hiba: ${e.message}`, true);
+                }
+            }
+        </script>
+    </body>
+</html>
